@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ScriptForge — Pulse theme</title>
+<style>
+  :root {
+    --bg: #fbf7ff;
+    --bg-tint: #f3edff;
+    --card: rgba(255,255,255,0.72);
+    --card-solid: #ffffff;
+    --border: rgba(122, 86, 191, 0.14);
+    --border-strong: rgba(122, 86, 191, 0.22);
+    --ink: #1d152f;
+    --ink-soft: #4f4267;
+    --ink-mute: #8a7fa6;
+    --violet: #7c5cff;
+    --violet-soft: #efe9ff;
+    --peach: #ff8c64;
+    --peach-soft: #ffe2d6;
+    --teal: #1fc7a8;
+    --teal-soft: #d6f5ec;
+    --yellow: #f5b400;
+    --yellow-soft: #fff1cc;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'SF Pro Rounded', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background:
+      radial-gradient(circle at 8% 0%, var(--peach-soft) 0%, transparent 40%),
+      radial-gradient(circle at 100% 50%, var(--violet-soft) 0%, transparent 50%),
+      radial-gradient(circle at 50% 100%, var(--teal-soft) 0%, transparent 50%),
+      var(--bg);
+    min-height: 100vh;
+  }
+
+  /* ───── Top bar / Command palette ───── */
+  .topbar {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 24px; height: 64px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 9px;
+    font-weight: 700; font-size: 15.5px;
+    letter-spacing: -0.02em;
+  }
+  .logo-mark {
+    width: 28px; height: 28px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--violet), var(--peach));
+    display: grid; place-items: center;
+    color: white; font-weight: 800; font-size: 13px;
+    box-shadow: 0 4px 14px rgba(124,92,255,0.32);
+  }
+  .crumb {
+    color: var(--ink-mute); font-size: 13px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .crumb .sep { color: var(--ink-mute); opacity: 0.5; }
+  .crumb .cur { color: var(--ink); font-weight: 600; }
+  .palette {
+    margin-left: 12px; margin-right: 12px;
+    flex: 1; max-width: 480px;
+    height: 36px;
+    background: var(--card-solid);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 14px;
+    font-size: 13px; color: var(--ink-mute);
+    box-shadow: 0 4px 16px rgba(124,92,255,0.06);
+    cursor: text;
+  }
+  .palette .pill {
+    background: var(--violet-soft);
+    color: var(--violet);
+    font-size: 11px; font-weight: 600;
+    padding: 2px 8px; border-radius: 999px;
+  }
+  .palette .placeholder { flex: 1; }
+  .palette .kbd {
+    background: var(--bg-tint);
+    border-radius: 5px; padding: 1px 6px;
+    font-size: 11px; font-family: ui-monospace, monospace;
+    color: var(--ink-soft);
+  }
+  .topbar-right {
+    margin-left: auto;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .saved-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 30px; padding: 0 12px;
+    background: var(--teal-soft); color: var(--teal);
+    border-radius: 999px;
+    font-size: 12px; font-weight: 600;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+  .dot.amber { background: var(--yellow); }
+  .dot.mute { background: var(--ink-mute); opacity: 0.5; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 36px; padding: 0 16px;
+    background: var(--card-solid);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--ink); font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+    transition: transform .12s, box-shadow .12s;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(124,92,255,0.10); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--violet) 0%, #9772ff 100%);
+    color: white; border: none;
+    box-shadow: 0 6px 18px rgba(124,92,255,0.32);
+  }
+  .btn-icon {
+    width: 36px; padding: 0; justify-content: center;
+  }
+
+  /* ───── Layout ───── */
+  .layout {
+    display: grid;
+    grid-template-columns: 240px 1fr 320px;
+    gap: 16px;
+    padding: 0 16px 16px;
+    min-height: calc(100vh - 80px);
+  }
+
+  /* ───── Left rail ───── */
+  .rail {
+    background: var(--card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 14px 12px;
+    height: fit-content;
+    position: sticky; top: 16px;
+  }
+  .rail-section { margin-bottom: 16px; }
+  .rail-label {
+    font-size: 10.5px;
+    color: var(--ink-mute);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0 10px;
+    margin-bottom: 4px;
+  }
+  .rail-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px;
+    border-radius: 11px;
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .rail-item:hover { background: rgba(255,255,255,0.6); color: var(--ink); }
+  .rail-item.active {
+    background: var(--card-solid);
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(124,92,255,0.08);
+  }
+  .rail-item .emoji {
+    width: 22px; height: 22px;
+    border-radius: 7px;
+    display: grid; place-items: center;
+    background: var(--violet-soft); color: var(--violet);
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .rail-item .emoji.peach { background: var(--peach-soft); color: var(--peach); }
+  .rail-item .emoji.teal { background: var(--teal-soft); color: var(--teal); }
+  .rail-item .emoji.yellow { background: var(--yellow-soft); color: #b88400; }
+  .rail-item .badge {
+    margin-left: auto;
+    background: var(--violet);
+    color: white;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+  .rail-item .badge.mute {
+    background: var(--bg-tint); color: var(--ink-mute);
+  }
+
+  /* ───── Canvas ───── */
+  .canvas {
+    background: var(--card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 26px 30px 40px;
+    overflow-y: auto;
+  }
+  .canvas-tags {
+    display: flex; gap: 6px; margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 11px; font-weight: 600;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--card-solid); color: var(--ink-soft);
+    border: 1px solid var(--border);
+  }
+  .tag.violet { background: var(--violet-soft); color: var(--violet); border-color: rgba(124,92,255,0.18); }
+  .tag.peach { background: var(--peach-soft); color: #c64d22; border-color: rgba(255,140,100,0.22); }
+  .tag.teal { background: var(--teal-soft); color: var(--teal); border-color: rgba(31,199,168,0.22); }
+  .canvas h1 {
+    font-size: 26px; font-weight: 800; letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin: 0 0 6px;
+  }
+  .canvas h1 .squiggle {
+    display: inline-block;
+    background: linear-gradient(120deg, var(--violet), var(--peach));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .canvas .sub {
+    color: var(--ink-mute);
+    font-size: 13.5px;
+    margin-bottom: 22px;
+    font-weight: 500;
+  }
+
+  /* ───── Pipeline ───── */
+  .pipeline {
+    background: var(--card-solid);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 14px rgba(124,92,255,0.05);
+  }
+  .pipe-head {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--ink-mute);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+  }
+  .pipe-head .pipe-progress {
+    margin-left: auto;
+    font-size: 12px; color: var(--ink);
+  }
+  .pipe-row {
+    display: grid;
+    grid-template-columns: 1fr 22px 1fr 22px 1fr;
+    align-items: center;
+    gap: 6px;
+  }
+  .pnode {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+    transition: all .15s;
+  }
+  .pnode.active {
+    background: linear-gradient(135deg, var(--violet-soft), white);
+    border-color: var(--violet);
+    box-shadow: 0 4px 16px rgba(124,92,255,0.18);
+  }
+  .pnode.done {
+    background: var(--teal-soft);
+    border-color: rgba(31,199,168,0.3);
+  }
+  .pnode.queued {
+    opacity: 0.6;
+  }
+  .pnode .avatar {
+    width: 36px; height: 36px;
+    border-radius: 12px;
+    display: grid; place-items: center;
+    font-size: 16px; flex-shrink: 0;
+    background: var(--card-solid);
+    border: 1px solid var(--border);
+  }
+  .pnode.done .avatar { background: var(--teal); color: white; }
+  .pnode.active .avatar { background: var(--violet); color: white; }
+  .pnode-info { min-width: 0; }
+  .pnode-name {
+    font-size: 13px; font-weight: 700; color: var(--ink);
+  }
+  .pnode-sub {
+    font-size: 11.5px; color: var(--ink-mute);
+    font-weight: 500;
+  }
+  .pipe-arrow {
+    color: var(--ink-mute);
+    font-size: 18px; text-align: center;
+    font-weight: 300;
+  }
+
+  /* ───── Sections ───── */
+  .section {
+    background: var(--card-solid);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(124,92,255,0.04);
+  }
+  .section-head {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 18px 12px;
+  }
+  .ssym {
+    width: 32px; height: 32px;
+    border-radius: 11px;
+    display: grid; place-items: center;
+    background: var(--violet-soft); color: var(--violet);
+    font-weight: 800; font-size: 14px;
+  }
+  .ssym.body { background: var(--teal-soft); color: var(--teal); }
+  .ssym.outro { background: var(--yellow-soft); color: #b88400; }
+  .section-title {
+    font-size: 14.5px; font-weight: 700;
+  }
+  .section-sub {
+    font-size: 12px; color: var(--ink-mute);
+    font-weight: 500;
+    margin-top: 1px;
+  }
+  .section-meta {
+    margin-left: auto;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px;
+    background: var(--teal-soft); color: var(--teal);
+    border-radius: 999px;
+    font-size: 11px; font-weight: 600;
+  }
+  .chip svg { width: 10px; height: 10px; }
+  .section-actions { display: flex; gap: 5px; }
+  .icon-btn {
+    width: 30px; height: 30px;
+    display: grid; place-items: center;
+    border-radius: 9px;
+    background: var(--bg-tint);
+    border: none; cursor: pointer;
+    color: var(--ink-soft);
+  }
+  .icon-btn:hover { background: var(--violet-soft); color: var(--violet); }
+  .section-body {
+    padding: 4px 18px 18px;
+    font-size: 14.5px; line-height: 1.65;
+    color: #2a2438;
+  }
+  .section-body p { margin: 0 0 12px; }
+  .section-body p:last-child { margin-bottom: 0; }
+  .section-body em {
+    background: linear-gradient(120deg, var(--peach-soft), var(--yellow-soft));
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-style: normal;
+    font-weight: 600;
+    color: #6b2c0e;
+  }
+
+  /* ───── Right panel ───── */
+  .panel {
+    background: var(--card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 22px 20px;
+    height: fit-content;
+    position: sticky; top: 16px;
+    overflow-y: auto;
+    max-height: calc(100vh - 32px);
+  }
+  .panel-section { margin-bottom: 22px; }
+  .panel-h {
+    font-size: 13.5px; font-weight: 700;
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .panel-h .emoji {
+    width: 20px; height: 20px;
+    border-radius: 7px;
+    display: grid; place-items: center;
+    background: var(--violet-soft); color: var(--violet);
+    font-size: 11px;
+  }
+  .field { margin-bottom: 10px; }
+  .field-label {
+    font-size: 11px; color: var(--ink-mute);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .pills {
+    display: flex; background: var(--bg-tint);
+    border-radius: 11px; padding: 3px;
+    gap: 2px;
+  }
+  .pills button {
+    flex: 1; height: 28px; padding: 0 8px;
+    background: transparent;
+    border: none; border-radius: 8px;
+    font-size: 12px; font-weight: 600;
+    color: var(--ink-mute); cursor: pointer;
+    font-family: inherit;
+  }
+  .pills button.on {
+    background: var(--card-solid);
+    color: var(--violet);
+    box-shadow: 0 2px 6px rgba(124,92,255,0.12);
+  }
+  .select {
+    width: 100%;
+    height: 36px; padding: 0 14px;
+    background: var(--card-solid);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    font-size: 13px; color: var(--ink);
+    font-family: inherit;
+    cursor: pointer;
+    appearance: none;
+    font-weight: 600;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%237c5cff' d='M5 6L0 0h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+  }
+  .range-row { display: flex; gap: 6px; }
+  .range-row input {
+    flex: 1; height: 36px;
+    background: var(--card-solid);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    text-align: center;
+    font-size: 13px; font-weight: 600;
+    color: var(--ink);
+    font-family: inherit;
+  }
+  .preset {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 11px;
+    background: var(--card-solid);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+  }
+  .preset .emoji {
+    width: 22px; height: 22px;
+    border-radius: 8px;
+    display: grid; place-items: center;
+    flex-shrink: 0; font-size: 12px;
+    background: var(--violet-soft); color: var(--violet);
+  }
+  .preset .name { color: var(--ink); flex: 1; font-weight: 500; }
+  .preset .conf {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--teal);
+    background: var(--teal-soft);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .team-row {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 0;
+    font-size: 12.5px;
+  }
+  .team-row .av {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 10px; font-weight: 700;
+    color: white;
+  }
+  .role {
+    margin-left: auto;
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--bg-tint);
+    color: var(--ink-mute);
+    font-weight: 600;
+  }
+  .role.admin { background: var(--violet-soft); color: var(--violet); }
+  .role.writer { background: var(--peach-soft); color: #c64d22; }
+
+  /* Theme switcher */
+  .theme-switcher {
+    position: fixed; bottom: 16px; left: 16px; z-index: 50;
+    background: var(--card-solid);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px;
+    display: flex; gap: 2px;
+    font-size: 11.5px;
+    box-shadow: 0 8px 20px rgba(124,92,255,0.12);
+  }
+  .theme-switcher a {
+    padding: 5px 12px; border-radius: 999px;
+    color: var(--ink-soft); text-decoration: none;
+    font-weight: 600;
+  }
+  .theme-switcher a.on {
+    background: linear-gradient(135deg, var(--violet), var(--peach));
+    color: white;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <div class="logo-mark">✦</div>
+    <span>ScriptForge</span>
+  </div>
+  <nav class="crumb">
+    <span>VPN Reviews</span>
+    <span class="sep">›</span>
+    <span class="cur">Mullvad</span>
+  </nav>
+  <div class="palette">
+    <span class="pill">⌘</span>
+    <span class="placeholder">Try: "regenerate intro in Allison's voice"</span>
+    <span class="kbd">K</span>
+  </div>
+  <div class="topbar-right">
+    <span class="saved-pill"><span class="dot"></span> Synced</span>
+    <button class="btn btn-icon" title="History">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6"/><path d="M8 4v4l3 2"/></svg>
+    </button>
+    <button class="btn btn-primary">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="white"><path d="M2 1l8 5-8 5z"/></svg>
+      Run pipeline
+    </button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- LEFT RAIL -->
+  <aside class="rail">
+    <div class="rail-section">
+      <div class="rail-item active">
+        <span class="emoji">📝</span>
+        Scripts
+        <span class="badge">14</span>
+      </div>
+      <div class="rail-item">
+        <span class="emoji peach">🎭</span>
+        Personas
+        <span class="badge mute">5</span>
+      </div>
+      <div class="rail-item">
+        <span class="emoji teal">🌱</span>
+        Learnings
+        <span class="badge mute">31</span>
+      </div>
+      <div class="rail-item">
+        <span class="emoji yellow">📚</span>
+        Research
+        <span class="badge mute">142</span>
+      </div>
+    </div>
+    <div class="rail-section">
+      <div class="rail-label">Beats</div>
+      <div class="rail-item">
+        <span style="width:10px;height:10px;border-radius:3px;background:var(--violet);"></span>
+        VPNs
+        <span class="badge mute">14</span>
+      </div>
+      <div class="rail-item">
+        <span style="width:10px;height:10px;border-radius:3px;background:var(--peach);"></span>
+        Meal kits
+        <span class="badge mute">8</span>
+      </div>
+      <div class="rail-item">
+        <span style="width:10px;height:10px;border-radius:3px;background:var(--teal);"></span>
+        Registered agents
+        <span class="badge mute">5</span>
+      </div>
+    </div>
+    <div class="rail-section">
+      <div class="rail-label">Soon</div>
+      <div class="rail-item" style="opacity:.55;">
+        <span class="emoji yellow">🎙️</span>
+        Voiceover
+        <span class="badge" style="background:var(--peach);">soon</span>
+      </div>
+      <div class="rail-item" style="opacity:.55;">
+        <span class="emoji">🤖</span>
+        Agents
+      </div>
+    </div>
+  </aside>
+
+  <!-- CANVAS -->
+  <main class="canvas">
+    <div class="canvas-tags">
+      <span class="tag violet">Variation 2 of 3</span>
+      <span class="tag">Jeff's voice</span>
+      <span class="tag teal">Single aspect · privacy</span>
+      <span class="tag peach">1,840 / 2,000 w</span>
+    </div>
+    <h1>Mullvad <span class="squiggle">honest review</span> — the one no affiliate wrote</h1>
+    <div class="sub">Pipeline is mid-draft. You can keep editing the intro while Claude writes the body.</div>
+
+    <!-- Pipeline -->
+    <div class="pipeline">
+      <div class="pipe-head">
+        <span>Pipeline</span>
+        <span class="pipe-progress">2 of 3 · ~38 seconds remaining</span>
+      </div>
+      <div class="pipe-row">
+        <div class="pnode done">
+          <div class="avatar">🔎</div>
+          <div class="pnode-info">
+            <div class="pnode-name">Perplexity</div>
+            <div class="pnode-sub">41 sources · done</div>
+          </div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pnode active">
+          <div class="avatar">✍︎</div>
+          <div class="pnode-info">
+            <div class="pnode-name">Claude</div>
+            <div class="pnode-sub">writing body · 1,402 w</div>
+          </div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pnode queued">
+          <div class="avatar">✨</div>
+          <div class="pnode-info">
+            <div class="pnode-name">Deep Think</div>
+            <div class="pnode-sub">strip AI-isms · queued</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Intro -->
+    <div class="section">
+      <div class="section-head">
+        <div class="ssym">I</div>
+        <div>
+          <div class="section-title">Intro</div>
+          <div class="section-sub">hook + promise · 184 w</div>
+        </div>
+        <div class="section-meta">
+          <span class="chip">
+            <svg viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="3"/></svg>
+            Jeff opens cold
+          </span>
+          <div class="section-actions">
+            <button class="icon-btn" title="Regenerate just this section">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 8a6 6 0 1 1-1.76-4.24"/><path d="M14 3v3h-3"/></svg>
+            </button>
+            <button class="icon-btn">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="3" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="13" cy="8" r="1.3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>Most VPN reviews are sponsored. This one isn't. I bought Mullvad with my own card, used it for 41 days across three countries, and I'm going to tell you the part the affiliate links never mention — <em>you can't actually create an account</em>.</p>
+        <p>You get a 16-digit number. That's it. No email, no name, no recovery flow. Sounds insane, right? It is. And it's also the entire reason people who actually care about privacy use this thing.</p>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="section">
+      <div class="section-head">
+        <div class="ssym body">B</div>
+        <div>
+          <div class="section-title">Body</div>
+          <div class="section-sub">3 acts · flaw-to-strength · 1,402 w · streaming</div>
+        </div>
+        <div class="section-meta">
+          <span class="chip" style="background:var(--violet-soft); color:var(--violet);">
+            <svg viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="3"/></svg>
+            preset · soften CTA
+          </span>
+          <div class="section-actions">
+            <button class="icon-btn">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 8a6 6 0 1 1-1.76-4.24"/><path d="M14 3v3h-3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>Mullvad costs €5/month. Flat. There's no annual discount, no "buy 3 years and save 82%" carnival you've seen on every other VPN site. At first this feels like they're leaving money on the table, but it's actually a tell — <em>they don't want you locked in</em>, because the moment you feel locked in is the moment they have less reason to keep being good.</p>
+        <p>Speed-wise, on a 1Gbps connection in Lisbon I averaged 740Mbps to their Stockholm WireGuard nodes. That's faster than NordVPN posted in the same test, slower than Proton by a hair. If you're streaming 4K and torrenting at the same time, you're fine. If you're running 4 simultaneous video calls through it…</p>
+      </div>
+    </div>
+
+    <!-- Outro -->
+    <div class="section" style="opacity:.55;">
+      <div class="section-head">
+        <div class="ssym outro">O</div>
+        <div>
+          <div class="section-title">Outro</div>
+          <div class="section-sub">queued · will inherit "no hard sell"</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- RIGHT PANEL -->
+  <aside class="panel">
+    <div class="panel-section">
+      <div class="panel-h"><span class="emoji">⚙️</span> Settings</div>
+      <div class="field">
+        <div class="field-label">Persona</div>
+        <select class="select">
+          <option>🎭  Jeff · the contrarian</option>
+          <option>🎭  Allison · the warm explainer</option>
+          <option>🎭  Marcus · the deep-dive nerd</option>
+        </select>
+      </div>
+      <div class="field">
+        <div class="field-label">Objective</div>
+        <div class="pills">
+          <button>Overview</button>
+          <button class="on">Single</button>
+          <button>Compare</button>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Word count</div>
+        <div class="range-row">
+          <input value="1,800" />
+          <input value="2,200" />
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Variations</div>
+        <div class="pills">
+          <button>1</button>
+          <button>2</button>
+          <button class="on">3 voices</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-h"><span class="emoji" style="background:var(--teal-soft);color:var(--teal);">🌱</span> Learned presets</div>
+      <div class="preset">
+        <span class="emoji">↓</span>
+        <span class="name">Soften CTA ~20%</span>
+        <span class="conf">94%</span>
+      </div>
+      <div class="preset">
+        <span class="emoji" style="background:var(--peach-soft);color:#c64d22;">✕</span>
+        <span class="name">Strike "in today's world"</span>
+        <span class="conf">100%</span>
+      </div>
+      <div class="preset">
+        <span class="emoji" style="background:var(--teal-soft);color:var(--teal);">→</span>
+        <span class="name">"you" not "users"</span>
+        <span class="conf">88%</span>
+      </div>
+      <div class="preset">
+        <span class="emoji" style="background:var(--yellow-soft);color:#b88400;">✦</span>
+        <span class="name">Cite 2023 raid date</span>
+        <span class="conf">76%</span>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-h"><span class="emoji" style="background:var(--peach-soft);color:#c64d22;">👥</span> Team</div>
+      <div class="team-row">
+        <span class="av" style="background:var(--violet);">AG</span>
+        <span style="font-weight:600;">Ayush</span>
+        <span class="role admin">admin</span>
+      </div>
+      <div class="team-row">
+        <span class="av" style="background:var(--peach);">JL</span>
+        <span style="font-weight:600;">Jeff</span>
+        <span class="role writer">writer · Jeff style</span>
+      </div>
+      <div class="team-row">
+        <span class="av" style="background:var(--teal);">AL</span>
+        <span style="font-weight:600;">Allison</span>
+        <span class="role writer">writer · Allison style</span>
+      </div>
+      <div class="team-row">
+        <span class="av" style="background:#9772ff;">MK</span>
+        <span style="font-weight:600;">Marcus</span>
+        <span class="role">writer</span>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<nav class="theme-switcher">
+  <a href="forge.html">Forge</a>
+  <a href="studio.html">Studio</a>
+  <a href="atelier.html">Atelier</a>
+  <a href="pulse.html" class="on">Pulse</a>
+</nav>
+
+</body>
+</html>

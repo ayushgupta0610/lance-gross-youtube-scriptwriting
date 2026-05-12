@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ScriptForge — Forge theme</title>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-elev: #111111;
+    --bg-elev2: #161616;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.14);
+    --text: #ededed;
+    --text-dim: #8a8a8a;
+    --text-mute: #5a5a5a;
+    --accent: #a78bfa;
+    --accent-2: #22d3ee;
+    --green: #34d399;
+    --yellow: #fbbf24;
+    --red: #f87171;
+    --grad: linear-gradient(135deg, #a78bfa 0%, #22d3ee 100%);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background:
+      radial-gradient(ellipse 800px 600px at 20% -10%, rgba(167,139,250,0.10), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 110% 110%, rgba(34,211,238,0.08), transparent 60%),
+      var(--bg);
+    min-height: 100vh;
+  }
+
+  /* ───── Top bar ───── */
+  .topbar {
+    display: flex; align-items: center; gap: 16px;
+    padding: 0 20px; height: 52px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,10,0.7);
+    backdrop-filter: blur(12px);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 600; font-size: 14px; letter-spacing: -0.01em;
+  }
+  .logo-mark {
+    width: 22px; height: 22px; border-radius: 6px;
+    background: var(--grad);
+    display: grid; place-items: center;
+    color: #0a0a0a; font-weight: 800; font-size: 11px;
+  }
+  .breadcrumb {
+    display: flex; align-items: center; gap: 8px;
+    color: var(--text-dim); font-size: 13px;
+  }
+  .breadcrumb .sep { color: var(--text-mute); }
+  .breadcrumb .current { color: var(--text); }
+  .topbar .save-pill {
+    margin-left: auto;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; font-size: 12px; color: var(--text-dim);
+    border: 1px solid var(--border); border-radius: 999px;
+  }
+  .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+  }
+  .dot.amber { background: var(--yellow); box-shadow: 0 0 8px var(--yellow); }
+  .dot.red { background: var(--red); box-shadow: 0 0 8px var(--red); }
+  .dot.mute { background: var(--text-mute); box-shadow: none; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 30px; padding: 0 12px;
+    border-radius: 8px; border: 1px solid var(--border-strong);
+    background: var(--bg-elev); color: var(--text);
+    font-size: 13px; cursor: pointer; transition: all .15s;
+    font-family: inherit;
+  }
+  .btn:hover { background: var(--bg-elev2); }
+  .btn-primary {
+    background: var(--grad);
+    color: #0a0a0a; font-weight: 600;
+    border: none;
+  }
+  .btn-primary:hover { filter: brightness(1.1); }
+  .btn-icon { width: 30px; padding: 0; justify-content: center; }
+  .kbd {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px; padding: 1px 5px;
+    border: 1px solid var(--border); border-bottom-width: 2px;
+    border-radius: 4px; color: var(--text-dim);
+    background: var(--bg-elev);
+  }
+
+  /* ───── Layout ───── */
+  .layout {
+    display: grid;
+    grid-template-columns: 220px 1fr 320px;
+    min-height: calc(100vh - 52px);
+  }
+
+  /* ───── Left rail ───── */
+  .rail {
+    border-right: 1px solid var(--border);
+    padding: 16px 12px;
+    background: rgba(10,10,10,0.3);
+  }
+  .rail-section { margin-bottom: 20px; }
+  .rail-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--text-mute); padding: 0 8px; margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .rail-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 8px; border-radius: 6px;
+    color: var(--text-dim); font-size: 13px;
+    cursor: pointer; transition: all .12s;
+  }
+  .rail-item:hover { background: var(--bg-elev); color: var(--text); }
+  .rail-item.active {
+    background: linear-gradient(90deg, rgba(167,139,250,0.12), rgba(167,139,250,0.03));
+    color: var(--text);
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+  .rail-item .num {
+    margin-left: auto; font-size: 11px; color: var(--text-mute);
+  }
+  .icon { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* ───── Main canvas ───── */
+  .canvas {
+    padding: 24px 28px 60px;
+    overflow-y: auto;
+  }
+  .canvas h1 {
+    font-size: 22px; font-weight: 600; letter-spacing: -0.02em;
+    margin: 0 0 4px;
+  }
+  .canvas h1 .accent {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .canvas .subtitle {
+    color: var(--text-dim); font-size: 13px; margin-bottom: 24px;
+  }
+
+  /* ───── Pipeline visualizer ───── */
+  .pipeline {
+    display: flex; align-items: center;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pipeline::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 300px 100px at 50% 100%, rgba(167,139,250,0.06), transparent);
+    pointer-events: none;
+  }
+  .node {
+    flex: 1; display: flex; flex-direction: column; gap: 6px;
+    position: relative; z-index: 1;
+  }
+  .node-head {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--text-dim);
+    text-transform: uppercase; letter-spacing: 0.06em;
+    font-weight: 600;
+  }
+  .node-body {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 8px;
+    background: var(--bg-elev2);
+    border: 1px solid var(--border);
+  }
+  .node-body.done { border-color: rgba(52,211,153,0.3); }
+  .node-body.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(167,139,250,0.3), 0 0 20px rgba(167,139,250,0.15);
+  }
+  .node-body.queued { opacity: 0.6; }
+  .provider {
+    font-weight: 600; font-size: 13px; color: var(--text);
+  }
+  .provider-sub { font-size: 11px; color: var(--text-mute); }
+  .arrow {
+    color: var(--text-mute); margin: 0 12px;
+    font-size: 16px;
+    position: relative; z-index: 1;
+  }
+  .pulse-bar {
+    height: 2px; border-radius: 2px; overflow: hidden;
+    background: rgba(255,255,255,0.05);
+    margin-top: 4px;
+  }
+  .pulse-bar > span {
+    display: block; height: 100%;
+    background: var(--grad);
+    width: 62%;
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  /* ───── Sectional editor ───── */
+  .section {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: border-color .15s;
+  }
+  .section:hover { border-color: var(--border-strong); }
+  .section-head {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+  .section-tag {
+    font-size: 11px; padding: 2px 8px; border-radius: 4px;
+    background: rgba(167,139,250,0.12);
+    color: var(--accent);
+    font-weight: 600; letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .section-tag.body { background: rgba(34,211,238,0.12); color: var(--accent-2); }
+  .section-tag.outro { background: rgba(251,191,36,0.12); color: var(--yellow); }
+  .section-title {
+    font-size: 14px; font-weight: 600;
+  }
+  .section-meta {
+    margin-left: auto;
+    font-size: 12px; color: var(--text-mute);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .learn-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid rgba(52,211,153,0.3);
+    color: var(--green);
+    background: rgba(52,211,153,0.06);
+  }
+  .section-actions {
+    display: flex; gap: 6px;
+  }
+  .section-body {
+    padding: 18px 20px; font-size: 14px; line-height: 1.65;
+    color: #d4d4d4;
+  }
+  .section-body p { margin: 0 0 12px; }
+  .section-body p:last-child { margin-bottom: 0; }
+  .section-body em {
+    background: rgba(251,191,36,0.12);
+    padding: 1px 4px; border-radius: 3px;
+    font-style: normal;
+    color: var(--yellow);
+    border-bottom: 1px dashed rgba(251,191,36,0.4);
+  }
+
+  /* ───── Right panel ───── */
+  .panel {
+    border-left: 1px solid var(--border);
+    padding: 20px 18px;
+    background: rgba(10,10,10,0.3);
+    overflow-y: auto;
+  }
+  .panel-section { margin-bottom: 22px; }
+  .panel-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--text-mute); margin-bottom: 8px; font-weight: 600;
+    display: flex; align-items: center;
+  }
+  .panel-label .info {
+    margin-left: auto; color: var(--text-mute);
+    cursor: help;
+  }
+  .select, .input {
+    width: 100%; height: 34px; padding: 0 12px;
+    border-radius: 8px; border: 1px solid var(--border-strong);
+    background: var(--bg-elev); color: var(--text);
+    font-size: 13px; font-family: inherit;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%238a8a8a' d='M5 6L0 0h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    cursor: pointer;
+  }
+  .input { background-image: none; cursor: text; }
+  .range-row {
+    display: flex; gap: 8px;
+  }
+  .range-row .input { flex: 1; }
+  .slider-pill {
+    display: flex; background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px; padding: 3px; gap: 2px;
+  }
+  .slider-pill > button {
+    flex: 1; padding: 6px 8px; font-size: 12px;
+    background: transparent; color: var(--text-dim);
+    border: none; border-radius: 5px; cursor: pointer;
+    font-family: inherit;
+  }
+  .slider-pill > button.on {
+    background: rgba(167,139,250,0.16);
+    color: var(--text);
+  }
+  .style-cue {
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 12px; color: var(--text-dim);
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+  .style-cue strong { color: var(--text); font-weight: 500; }
+  .preset-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px; border-radius: 6px;
+    border: 1px solid var(--border);
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+  .preset-row .name { color: var(--text); }
+  .preset-row .conf {
+    margin-left: auto; font-size: 10px; color: var(--green);
+    padding: 1px 6px; background: rgba(52,211,153,0.1);
+    border-radius: 999px;
+  }
+
+  /* ───── Generate button (sticky-ish) ───── */
+  .generate {
+    display: flex; gap: 8px; margin-top: 6px;
+  }
+  .generate .btn-primary { flex: 1; height: 36px; }
+
+  /* Hide scrollbar artifacts */
+  .canvas::-webkit-scrollbar,
+  .panel::-webkit-scrollbar { width: 8px; }
+  .canvas::-webkit-scrollbar-thumb,
+  .panel::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.05); border-radius: 4px;
+  }
+
+  /* Small text utilities */
+  .muted { color: var(--text-mute); }
+  .small { font-size: 12px; }
+
+  /* Theme switcher */
+  .theme-switcher {
+    position: fixed; bottom: 16px; left: 16px; z-index: 50;
+    background: var(--bg-elev); border: 1px solid var(--border-strong);
+    border-radius: 999px; padding: 4px;
+    display: flex; gap: 2px;
+    font-size: 11px;
+    backdrop-filter: blur(12px);
+  }
+  .theme-switcher a {
+    padding: 4px 10px; border-radius: 999px;
+    color: var(--text-dim); text-decoration: none;
+  }
+  .theme-switcher a.on {
+    background: var(--grad); color: #0a0a0a; font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <div class="logo-mark">SF</div>
+    <span>ScriptForge</span>
+  </div>
+  <nav class="breadcrumb">
+    <span>VPN Reviews</span>
+    <span class="sep">/</span>
+    <span class="current">Mullvad Honest Review #47</span>
+  </nav>
+  <div class="save-pill">
+    <span class="dot"></span> Saved 12s ago
+  </div>
+  <button class="btn">
+    <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 4v4l3 2"/></svg>
+    Version history
+  </button>
+  <button class="btn">
+    <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5H4a2 2 0 0 0-2 2v6h12V7a2 2 0 0 0-2-2zM4 5V3a4 4 0 0 1 8 0v2"/></svg>
+    Share
+  </button>
+  <button class="btn btn-primary">
+    Export to teleprompter
+  </button>
+</header>
+
+<div class="layout">
+
+  <!-- LEFT RAIL -->
+  <aside class="rail">
+    <div class="rail-section">
+      <div class="rail-label">Workspace</div>
+      <div class="rail-item">
+        <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="5" height="5"/><rect x="2" y="9" width="5" height="5"/><rect x="9" y="9" width="5" height="5"/></svg>
+        Dashboard
+      </div>
+      <div class="rail-item active">
+        <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2v12h10V5l-3-3H3z"/><path d="M10 2v3h3"/></svg>
+        Scripts <span class="num">14</span>
+      </div>
+      <div class="rail-item">
+        <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>
+        Personas <span class="num">5</span>
+      </div>
+      <div class="rail-item">
+        <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8l3 3 4-6"/><path d="M9 11l3 3 2-3"/></svg>
+        Learnings <span class="num">31</span>
+      </div>
+      <div class="rail-item">
+        <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h10M3 8h10M3 11h6"/></svg>
+        Research vault
+      </div>
+    </div>
+    <div class="rail-section">
+      <div class="rail-label">Phase 2 — soon</div>
+      <div class="rail-item" style="opacity:.55;">
+        <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1v14M3 5l5-4 5 4M3 11l5 4 5-4"/></svg>
+        Voiceover <span class="num" style="color:var(--accent);">beta</span>
+      </div>
+      <div class="rail-item" style="opacity:.55;">
+        <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/></svg>
+        Agent runs
+      </div>
+    </div>
+    <div class="rail-section">
+      <div class="rail-label">Team</div>
+      <div class="rail-item">
+        <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="2.5"/><circle cx="12" cy="7" r="2"/><path d="M2 13c.5-2 2-3 4-3s3.5 1 4 3M10 13c.3-1.5 1.5-2.3 3-2.3"/></svg>
+        Members <span class="num">4</span>
+      </div>
+      <div class="rail-item">
+        <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 1"/></svg>
+        Activity
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CANVAS -->
+  <main class="canvas">
+    <h1>Mullvad: The <span class="accent">honest review</span> nobody else will give you</h1>
+    <div class="subtitle">Variation 2 of 3 · Jeff's Style · 1,840 / 2,000 words · objective: single-aspect (privacy)</div>
+
+    <!-- Pipeline -->
+    <div class="pipeline">
+      <div class="node">
+        <div class="node-head"><span class="dot"></span> Step 1 · Research</div>
+        <div class="node-body done">
+          <div>
+            <div class="provider">Perplexity Sonar Pro</div>
+            <div class="provider-sub">3 prompts · 41 sources · 12.4s</div>
+          </div>
+        </div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="node">
+        <div class="node-head"><span class="dot amber"></span> Step 2 · Draft</div>
+        <div class="node-body active">
+          <div>
+            <div class="provider">Claude Sonnet 4.6</div>
+            <div class="provider-sub">Writing body · few-shot from Jeff's 8 refs</div>
+            <div class="pulse-bar"><span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="node">
+        <div class="node-head"><span class="dot mute"></span> Step 3 · Polish</div>
+        <div class="node-body queued">
+          <div>
+            <div class="provider">Gemini Deep Think</div>
+            <div class="provider-sub">Will strip AI-isms + tighten</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Intro -->
+    <div class="section">
+      <div class="section-head">
+        <span class="section-tag">Intro</span>
+        <span class="section-title">Hook + promise</span>
+        <span class="section-meta">
+          <span class="learn-chip">
+            <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8l3 3 4-6M9 11l3 3 2-3"/></svg>
+            Jeff opens cold, no welcome
+          </span>
+          <span>184 words</span>
+        </span>
+        <div class="section-actions">
+          <button class="btn btn-icon" title="Regenerate this section only">
+            <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 8a6 6 0 1 1-1.76-4.24"/><path d="M14 3v3h-3"/></svg>
+          </button>
+          <button class="btn btn-icon">
+            <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="3" cy="8" r="1"/><circle cx="8" cy="8" r="1"/><circle cx="13" cy="8" r="1"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>Most VPN reviews are sponsored. This one isn't. I bought Mullvad with my own card, used it for 41 days across three countries, and I'm going to tell you the part the affiliate links never mention — <em>you can't actually create an account</em>.</p>
+        <p>You get a 16-digit number. That's it. No email, no name, no recovery flow. Sounds insane, right? It is. And it's also the entire reason people who actually care about privacy use this thing.</p>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="section">
+      <div class="section-head">
+        <span class="section-tag body">Body</span>
+        <span class="section-title">3 acts · flaw-to-strength reframes</span>
+        <span class="section-meta">
+          <span class="learn-chip">
+            <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8l3 3 4-6M9 11l3 3 2-3"/></svg>
+            preset: soften CTA -20%
+          </span>
+          <span>1,402 words · streaming…</span>
+        </span>
+        <div class="section-actions">
+          <button class="btn btn-icon" title="Regenerate this section only">
+            <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 8a6 6 0 1 1-1.76-4.24"/><path d="M14 3v3h-3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>Mullvad costs €5/month. Flat. There's no annual discount, no "buy 3 years and save 82%" carnival you've seen on every other VPN site. At first this feels like they're leaving money on the table, but it's actually a tell — <em>they don't want you locked in</em>, because the moment you feel locked in is the moment they have less reason to keep being good.</p>
+        <p>Speed-wise, on a 1Gbps connection in Lisbon I averaged 740Mbps to their Stockholm WireGuard nodes. That's faster than NordVPN posted in the same test, slower than Proton by a hair. If you're streaming 4K and torrenting at the same time, you're fine. If you're running 4 simultaneous video calls through it, you'll feel a ceiling around 90Mbps per session — which is still more than enough.</p>
+        <p style="color:var(--text-mute);">[Claude is writing the next paragraph about logging policy + the 2023 raid…]</p>
+      </div>
+    </div>
+
+    <!-- Outro -->
+    <div class="section" style="opacity:.5;">
+      <div class="section-head">
+        <span class="section-tag outro">Outro</span>
+        <span class="section-title">CTA + soft close</span>
+        <span class="section-meta">
+          <span>Queued · will inherit Jeff's "no hard sell" pattern</span>
+        </span>
+        <div class="section-actions">
+          <button class="btn btn-icon" title="Regenerate this section only" disabled style="opacity:.4">
+            <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 8a6 6 0 1 1-1.76-4.24"/><path d="M14 3v3h-3"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- RIGHT PANEL -->
+  <aside class="panel">
+    <div class="panel-section">
+      <div class="panel-label">Persona</div>
+      <select class="select">
+        <option>Jeff's Style · 8 refs</option>
+        <option>Allison's Style · 12 refs</option>
+        <option>Marcus's Style · 4 refs</option>
+        <option>+ New persona…</option>
+      </select>
+      <div style="margin-top:8px;">
+        <div class="style-cue"><strong>Tone</strong> — Skeptical, dry, refuses the affiliate-speak template.</div>
+        <div class="style-cue"><strong>Structure</strong> — Cold open, no "hey guys, welcome back."</div>
+        <div class="style-cue"><strong>Move</strong> — Names a flaw, reframes it as a strength within 3 sentences.</div>
+        <div class="style-cue"><strong>CTA</strong> — One link, no urgency, no countdown.</div>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-label">Content objective</div>
+      <div class="slider-pill">
+        <button>Overview</button>
+        <button class="on">Single aspect</button>
+        <button>Comparison</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-label">Word count</div>
+      <div class="range-row">
+        <input class="input" value="1,800" />
+        <input class="input" value="2,200" />
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-label">Variations <span class="info">3 unique creators</span></div>
+      <div class="slider-pill">
+        <button>1</button>
+        <button>2</button>
+        <button class="on">3</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-label">Learned presets <span class="info">auto-applied</span></div>
+      <div class="preset-row">
+        <span class="name">Soften CTA by ~20%</span>
+        <span class="conf">94%</span>
+      </div>
+      <div class="preset-row">
+        <span class="name">Cut "in today's world" openers</span>
+        <span class="conf">100%</span>
+      </div>
+      <div class="preset-row">
+        <span class="name">Prefer "you" over "users"</span>
+        <span class="conf">88%</span>
+      </div>
+      <div class="preset-row">
+        <span class="name">Always cite raid date</span>
+        <span class="conf">76%</span>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-label">Pipeline</div>
+      <div class="style-cue" style="margin-bottom:8px;">
+        <strong>Research</strong> Perplexity → <strong>Draft</strong> Claude → <strong>Polish</strong> Deep Think
+      </div>
+      <div class="generate">
+        <button class="btn">Customize</button>
+        <button class="btn btn-primary">Regenerate all</button>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<nav class="theme-switcher">
+  <a href="forge.html" class="on">Forge</a>
+  <a href="studio.html">Studio</a>
+  <a href="atelier.html">Atelier</a>
+  <a href="pulse.html">Pulse</a>
+</nav>
+
+</body>
+</html>
